@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Turmas — Portal de Aplicações</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      background-color: var(--accent-bg);
+      color: var(--primary);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      background-color: var(--accent-bg);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-back:hover { background-color: var(--primary); color: #fff; }
+
+    /* Layout Principal */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Seletor de Turmas */
+    .turma-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: flex-end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+      background-color: #fff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background-color: var(--primary-hover); }
+
+    .btn-outline { background-color: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    .btn-danger-outline { background-color: #fff; color: var(--danger); border-color: #fecaca; }
+    .btn-danger-outline:hover { background-color: var(--danger-bg); }
+
+    .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
+
+    /* Abas */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.65rem 1rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Grid de Cadastro */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sub-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      background-color: #fafbfc;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .sub-box h3 { font-size: 0.95rem; font-weight: 600; }
+    .helper { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* Tabela */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      background-color: #f8fafc;
+    }
+
+    .student-link {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+    }
+
+    .student-link:hover { text-decoration: underline; }
+
+    /* Status de Frequência */
+    .freq-controls { display: inline-flex; gap: 0.35rem; }
+    .freq-pill {
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .freq-pill.active-P { background: var(--success-bg); color: var(--success); border-color: #86efac; }
+    .freq-pill.active-F { background: var(--danger-bg); color: var(--danger); border-color: #fca5a5; }
+    .freq-pill.active-J { background: var(--warning-bg); color: var(--warning); border-color: #fcd34d; }
+
+    /* Diário de Classe */
+    .diary-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 0.75rem;
+      background-color: #fafbfc;
+    }
+
+    .diary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: var(--accent-bg);
+      color: var(--primary);
+    }
+
+    .badge-P { background: var(--success-bg); color: var(--success); }
+    .badge-F { background: var(--danger-bg); color: var(--danger); }
+    .badge-J { background: var(--warning-bg); color: var(--warning); }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--text);
+      color: #fff;
+      padding: 0.7rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Modal (Pop-up do Estudante) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .modal-close:hover { color: var(--text); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+    }
+
+    .stat-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.5rem;
+      text-align: center;
+      background: #fafbfc;
+    }
+
+    .stat-box strong { display: block; font-size: 1.2rem; }
+    .stat-box span { font-size: 0.72rem; color: var(--text-muted); }
+
+    .history-list {
+      max-height: 200px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .history-row:last-child { border-bottom: none; }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <span class="brand-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18" height="18">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </span>
+        <span>Cadastro de Turmas</span>
+      </div>
+
+      <a href="../index.html" class="btn-back">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16">
+          <line x1="19" y1="12" x2="5" y2="12"/>
+          <polyline points="12 19 5 12 12 5"/>
+        </svg>
+        Voltar ao Portal
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Gerenciamento de Turmas -->
+    <section class="card">
+      <h2>Gerenciar Turmas</h2>
+      <div class="turma-bar">
+        <div class="field">
+          <label for="turmaSelect">Turma selecionada</label>
+          <select id="turmaSelect"></select>
+        </div>
+        <div class="field">
+          <label for="novaTurmaInput">Nova turma</label>
+          <input type="text" id="novaTurmaInput" placeholder="Ex.: 9º Ano A — Matemática">
+        </div>
+        <button type="button" class="btn btn-primary" id="criarTurmaBtn">Criar Turma</button>
+        <button type="button" class="btn btn-danger-outline" id="excluirTurmaBtn">Excluir Turma</button>
+      </div>
+    </section>
+
+    <!-- Conteúdo da Turma Ativa -->
+    <section class="card" id="turmaWorkspace">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="estudantes">Estudantes</button>
+        <button type="button" class="tab-btn" data-tab="frequencia">Frequência</button>
+        <button type="button" class="tab-btn" data-tab="diario">Diário de Classe</button>
+      </div>
+
+      <!-- Aba: Estudantes -->
+      <div class="tab-panel active" id="tab-estudantes">
+        <div class="split-grid">
+          <!-- Inclusão Individual -->
+          <form class="sub-box" id="formEstudante">
+            <h3>Inclusão Individual</h3>
+            <div class="field">
+              <label for="nomeInput">Nome completo *</label>
+              <input type="text" id="nomeInput" required placeholder="Ex.: Ana Clara Souza">
+            </div>
+            <div class="field">
+              <label for="idInput">Identificação (opcional)</label>
+              <input type="text" id="idInput" placeholder="Ex.: matrícula, RA ou número">
+            </div>
+            <button type="submit" class="btn btn-primary">Adicionar Estudante</button>
+          </form>
+
+          <!-- Inclusão em Massa -->
+          <div class="sub-box">
+            <h3>Inclusão em Massa (Arquivo)</h3>
+            <p class="helper">
+              Envie um arquivo <strong>.csv</strong> ou <strong>.txt</strong> com um estudante por linha:<br>
+              <code>Nome completo</code> ou <code>Nome completo;Identificação</code>
+            </p>
+            <input type="file" id="arquivoInput" accept=".csv,.txt">
+            <button type="button" class="btn btn-outline" id="importarBtn">Importar Arquivo</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nome completo (clique para detalhes)</th>
+                <th>Identificação</th>
+                <th>Frequência</th>
+                <th style="width: 90px;">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaEstudantes"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Aba: Frequência -->
+      <div class="tab-panel" id="tab-frequencia">
+        <div class="turma-bar" style="margin-bottom: 1.25rem;">
+          <div class="field" style="max-width: 220px;">
+            <label for="dataFreqInput">Data da aula</label>
+            <input type="date" id="dataFreqInput">
+          </div>
+          <button type="button" class="btn btn-outline" id="todosPresentesBtn">Marcar todos presentes</button>
+          <button type="button" class="btn btn-primary" id="salvarFreqBtn">Salvar Frequência</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Estudante</th>
+                <th>Identificação</th>
+                <th>Presença</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaFrequencia"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Aba: Diário de Classe -->
+      <div class="tab-panel" id="tab-diario">
+        <form class="sub-box" id="formDiario">
+          <h3>Novo Registro no Diário</h3>
+          <div class="turma-bar">
+            <div class="field" style="max-width: 220px;">
+              <label for="dataDiarioInput">Data *</label>
+              <input type="date" id="dataDiarioInput" required>
+            </div>
+            <div class="field">
+              <label for="conteudoDiarioInput">Conteúdo / Atividade ministrada *</label>
+              <input type="text" id="conteudoDiarioInput" required placeholder="Ex.: Frações equivalentes e exercícios em grupo">
+            </div>
+          </div>
+          <div class="field">
+            <label for="obsDiarioInput">Observações da turma (opcional)</label>
+            <textarea id="obsDiarioInput" rows="3" placeholder="Anotações sobre participação, pendências ou próximos passos..."></textarea>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary">Registrar no Diário</button>
+          </div>
+        </form>
+
+        <div id="listaDiario" style="margin-top: 1.25rem;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal / Pop-up do Estudante -->
+  <div class="modal-backdrop" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="modalNome">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalNome" style="margin-bottom: 0.2rem;">Nome do Estudante</h2>
+          <p class="helper" id="modalMeta">Identificação: —</p>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Fechar">&times;</button>
+      </div>
+
+      <div>
+        <h3 style="font-size: 0.9rem; margin-bottom: 0.6rem;">Resumo de Frequência</h3>
+        <div class="stats-grid" id="modalStats"></div>
+      </div>
+
+      <div>
+        <h3 style="font-size: 0.9rem; margin-bottom: 0.6rem;">Histórico de Registros</h3>
+        <div class="history-list" id="modalHistory"></div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; gap: 0.75rem;">
+        <button type="button" class="btn btn-danger-outline" id="modalRemoveBtn">Remover Estudante</button>
+        <button type="button" class="btn btn-primary" id="modalOkBtn">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    &copy; 2026 Portal de Aplicações — Cadastro de Turmas.
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "portal_turmas_dados_v1";
+
+    function hojeISO() {
+      const d = new Date();
+      const offset = d.getTimezoneOffset();
+      return new Date(d.getTime() - offset * 60000).toISOString().split("T")[0];
+    }
+
+    function formatarDataBR(iso) {
+      if (!iso) return "";
+      const [ano, mes, dia] = iso.split("-");
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    function gerarId() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function carregarEstado() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (raw && Array.isArray(raw.turmas)) return raw;
+      } catch {}
+      const idPadrao = gerarId();
+      return {
+        turmaAtivaId: idPadrao,
+        turmas: [
+          {
+            id: idPadrao,
+            nome: "Turma Exemplo",
+            estudantes: [],
+            frequencias: {}, // { "YYYY-MM-DD": { [estudanteId]: "P" | "F" | "J" } }
+            diario: []       // [{ id, data, conteudo, obs }]
+          }
+        ]
+      };
+    }
+
+    let estado = carregarEstado();
+    let estudanteModalId = null;
+
+    function salvarEstado() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+    }
+
+    function turmaAtiva() {
+      return estado.turmas.find(t => t.id === estado.turmaAtivaId) || null;
+    }
+
+    function mostrarToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function calcularResumoFrequencia(turma, estudanteId) {
+      let P = 0, F = 0, J = 0;
+      const historico = [];
+      const datas = Object.keys(turma.frequencias || {}).sort().reverse();
+      datas.forEach(data => {
+        const status = turma.frequencias[data]?.[estudanteId];
+        if (!status) return;
+        if (status === "P") P++;
+        if (status === "F") F++;
+        if (status === "J") J++;
+        historico.push({ data, status });
+      });
+      const total = P + F + J;
+      const perc = total > 0 ? Math.round(((P + J) / total) * 100) : null;
+      return { P, F, J, total, perc, historico };
+    }
+
+    function renderizarTurmas() {
+      const select = document.getElementById("turmaSelect");
+      const workspace = document.getElementById("turmaWorkspace");
+      select.innerHTML = "";
+
+      if (estado.turmas.length === 0) {
+        const opt = document.createElement("option");
+        opt.textContent = "Nenhuma turma cadastrada";
+        select.appendChild(opt);
+        workspace.style.display = "none";
+        return;
+      }
+
+      workspace.style.display = "block";
+      estado.turmas.forEach(t => {
+        const opt = document.createElement("option");
+        opt.value = t.id;
+        opt.textContent = `${t.nome} (${t.estudantes.length} estudantes)`;
+        if (t.id === estado.turmaAtivaId) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderizarEstudantes() {
+      const tbody = document.getElementById("tabelaEstudantes");
+      const turma = turmaAtiva();
+      if (!turma || turma.estudantes.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">Nenhum estudante cadastrado nesta turma.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = turma.estudantes.map((e, i) => {
+        const res = calcularResumoFrequencia(turma, e.id);
+        const freqTexto = res.perc !== null ? `${res.perc}% (${res.P}/${res.total})` : "Sem registros";
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td><button type="button" class="student-link" data-open-id="${e.id}">${escapeHtml(e.nome)}</button></td>
+            <td>${e.identificacao ? escapeHtml(e.identificacao) : "—"}</td>
+            <td>${freqTexto}</td>
+            <td><button type="button" class="btn btn-danger-outline btn-sm" data-del-id="${e.id}">Remover</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderizarFrequencia() {
+      const tbody = document.getElementById("tabelaFrequencia");
+      const turma = turmaAtiva();
+      const data = document.getElementById("dataFreqInput").value;
+      if (!turma || turma.estudantes.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" class="empty-state">Cadastre estudantes para registrar a frequência.</td></tr>`;
+        return;
+      }
+
+      const registroDia = turma.frequencias[data] || {};
+      tbody.innerHTML = turma.estudantes.map(e => {
+        const status = registroDia[e.id] || "";
+        return `
+          <tr>
+            <td><button type="button" class="student-link" data-open-id="${e.id}">${escapeHtml(e.nome)}</button></td>
+            <td>${e.identificacao ? escapeHtml(e.identificacao) : "—"}</td>
+            <td>
+              <div class="freq-controls" data-est-id="${e.id}">
+                <button type="button" class="freq-pill ${status === "P" ? "active-P" : ""}" data-status="P">Presente</button>
+                <button type="button" class="freq-pill ${status === "F" ? "active-F" : ""}" data-status="F">Falta</button>
+                <button type="button" class="freq-pill ${status === "J" ? "active-J" : ""}" data-status="J">Justificada</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderizarDiario() {
+      const container = document.getElementById("listaDiario");
+      const turma = turmaAtiva();
+      if (!turma || turma.diario.length === 0) {
+        container.innerHTML = `<div class="empty-state">Nenhum registro no diário de classe desta turma.</div>`;
+        return;
+      }
+
+      const ordenado = [...turma.diario].sort((a, b) => b.data.localeCompare(a.data));
+      container.innerHTML = ordenado.map(item => `
+        <div class="diary-item">
+          <div class="diary-header">
+            <span class="badge">${formatarDataBR(item.data)}</span>
+            <button type="button" class="btn btn-danger-outline btn-sm" data-del-diario="${item.id}">Excluir</button>
+          </div>
+          <p><strong>${escapeHtml(item.conteudo)}</strong></p>
+          ${item.obs ? `<p class="helper" style="margin-top: 0.35rem;">${escapeHtml(item.obs)}</p>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function renderizarTudo() {
+      renderizarTurmas();
+      renderizarEstudantes();
+      renderizarFrequencia();
+      renderizarDiario();
+    }
+
+    function abrirModalEstudante(id) {
+      const turma = turmaAtiva();
+      const est = turma?.estudantes.find(e => e.id === id);
+      if (!est) return;
+      estudanteModalId = id;
+
+      document.getElementById("modalNome").textContent = est.nome;
+      document.getElementById("modalMeta").textContent =
+        `Turma: ${turma.nome} • Identificação: ${est.identificacao || "Não informada"}`;
+
+      const res = calcularResumoFrequencia(turma, est.id);
+      document.getElementById("modalStats").innerHTML = `
+        <div class="stat-box"><strong>${res.P}</strong><span>Presenças</span></div>
+        <div class="stat-box"><strong>${res.F}</strong><span>Faltas</span></div>
+        <div class="stat-box"><strong>${res.J}</strong><span>Justificadas</span></div>
+        <div class="stat-box"><strong>${res.perc !== null ? res.perc + "%" : "—"}</strong><span>Frequência</span></div>
+      `;
+
+      const labels = { P: "Presente", F: "Falta", J: "Justificada" };
+      const histEl = document.getElementById("modalHistory");
+      if (res.historico.length === 0) {
+        histEl.innerHTML = `<div class="empty-state" style="padding: 1rem;">Nenhum registro de frequência ainda.</div>`;
+      } else {
+        histEl.innerHTML = res.historico.map(h => `
+          <div class="history-row">
+            <span>${formatarDataBR(h.data)}</span>
+            <span class="badge badge-${h.status}">${labels[h.status]}</span>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("studentModal").classList.add("open");
+    }
+
+    function fecharModal() {
+      document.getElementById("studentModal").classList.remove("open");
+      estudanteModalId = null;
+    }
+
+    function removerEstudante(id) {
+      const turma = turmaAtiva();
+      if (!turma) return;
+      const est = turma.estudantes.find(e => e.id === id);
+      if (!est || !confirm(`Remover "${est.nome}" da turma?`)) return;
+
+      turma.estudantes = turma.estudantes.filter(e => e.id !== id);
+      Object.keys(turma.frequencias).forEach(data => {
+        delete turma.frequencias[data][id];
+      });
+      salvarEstado();
+      renderizarTudo();
+      if (estudanteModalId === id) fecharModal();
+      mostrarToast("Estudante removido.");
+    }
+
+    // Eventos iniciais
+    document.getElementById("dataFreqInput").value = hojeISO();
+    document.getElementById("dataDiarioInput").value = hojeISO();
+
+    // Abas
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Gerenciar Turmas
+    document.getElementById("turmaSelect").addEventListener("change", e => {
+      estado.turmaAtivaId = e.target.value;
+      salvarEstado();
+      renderizarTudo();
+    });
+
+    document.getElementById("criarTurmaBtn").addEventListener("click", () => {
+      const input = document.getElementById("novaTurmaInput");
+      const nome = input.value.trim();
+      if (!nome) return mostrarToast("Informe o nome da turma.");
+      const nova = { id: gerarId(), nome, estudantes: [], frequencias: {}, diario: [] };
+      estado.turmas.push(nova);
+      estado.turmaAtivaId = nova.id;
+      input.value = "";
+      salvarEstado();
+      renderizarTudo();
+      mostrarToast("Turma criada!");
+    });
+
+    document.getElementById("excluirTurmaBtn").addEventListener("click", () => {
+      const turma = turmaAtiva();
+      if (!turma) return;
+      if (!confirm(`Excluir a turma "${turma.nome}" e todos os seus dados?`)) return;
+      estado.turmas = estado.turmas.filter(t => t.id !== turma.id);
+      estado.turmaAtivaId = estado.turmas[0]?.id || null;
+      salvarEstado();
+      renderizarTudo();
+      mostrarToast("Turma excluída.");
+    });
+
+    // Inclusão individual
+    document.getElementById("formEstudante").addEventListener("submit", e => {
+      e.preventDefault();
+      const turma = turmaAtiva();
+      if (!turma) return;
+      const nome = document.getElementById("nomeInput").value.trim();
+      const identificacao = document.getElementById("idInput").value.trim();
+      if (!nome) return;
+
+      turma.estudantes.push({ id: gerarId(), nome, identificacao });
+      turma.estudantes.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+      e.target.reset();
+      salvarEstado();
+      renderizarTudo();
+      mostrarToast("Estudante adicionado.");
+    });
+
+    // Importação em massa
+    document.getElementById("importarBtn").addEventListener("click", () => {
+      const turma = turmaAtiva();
+      const fileInput = document.getElementById("arquivoInput");
+      const file = fileInput.files[0];
+      if (!turma) return;
+      if (!file) return mostrarToast("Selecione um arquivo .csv ou .txt.");
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const linhas = reader.result.split(/\r?\n/);
+        let adicionados = 0;
+
+        linhas.forEach((linhaBruta, idx) => {
+          const linha = linhaBruta.trim();
+          if (!linha) return;
+          const partes = linha.split(/[;,\t]/);
+          const nome = (partes[0] || "").trim().replace(/^["']|["']$/g, "");
+          const identificacao = (partes[1] || "").trim().replace(/^["']|["']$/g, "");
+
+          // Ignora cabeçalho comum na primeira linha
+          if (idx === 0 && /^(nome|nome completo|estudante|aluno)$/i.test(nome)) return;
+          if (!nome) return;
+
+          turma.estudantes.push({ id: gerarId(), nome, identificacao });
+          adicionados++;
+        });
+
+        turma.estudantes.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+        fileInput.value = "";
+        salvarEstado();
+        renderizarTudo();
+        mostrarToast(`${adicionados} estudante(s) importado(s).`);
+      };
+      reader.readAsText(file, "UTF-8");
+    });
+
+    // Frequência
+    document.getElementById("dataFreqInput").addEventListener("change", renderizarFrequencia);
+
+    document.getElementById("tabelaFrequencia").addEventListener("click", e => {
+      const pill = e.target.closest(".freq-pill");
+      if (pill) {
+        const group = pill.closest(".freq-controls");
+        const estId = group.dataset.estId;
+        const status = pill.dataset.status;
+        const turma = turmaAtiva();
+        const data = document.getElementById("dataFreqInput").value;
+        if (!turma.frequencias[data]) turma.frequencias[data] = {};
+        turma.frequencias[data][estId] = status;
+        renderizarFrequencia();
+      }
+      const link = e.target.closest("[data-open-id]");
+      if (link) abrirModalEstudante(link.dataset.openId);
+    });
+
+    document.getElementById("todosPresentesBtn").addEventListener("click", () => {
+      const turma = turmaAtiva();
+      const data = document.getElementById("dataFreqInput").value;
+      if (!turma || !data) return;
+      if (!turma.frequencias[data]) turma.frequencias[data] = {};
+      turma.estudantes.forEach(est => { turma.frequencias[data][est.id] = "P"; });
+      renderizarFrequencia();
+    });
+
+    document.getElementById("salvarFreqBtn").addEventListener("click", () => {
+      salvarEstado();
+      renderizarEstudantes();
+      mostrarToast("Frequência salva!");
+    });
+
+    // Diário de classe
+    document.getElementById("formDiario").addEventListener("submit", e => {
+      e.preventDefault();
+      const turma = turmaAtiva();
+      if (!turma) return;
+      const data = document.getElementById("dataDiarioInput").value;
+      const conteudo = document.getElementById("conteudoDiarioInput").value.trim();
+      const obs = document.getElementById("obsDiarioInput").value.trim();
+      if (!data || !conteudo) return;
+
+      turma.diario.push({ id: gerarId(), data, conteudo, obs });
+      document.getElementById("conteudoDiarioInput").value = "";
+      document.getElementById("obsDiarioInput").value = "";
+      salvarEstado();
+      renderizarDiario();
+      mostrarToast("Registro adicionado ao diário.");
+    });
+
+    document.getElementById("listaDiario").addEventListener("click", e => {
+      const del = e.target.closest("[data-del-diario]");
+      if (!del) return;
+      const turma = turmaAtiva();
+      turma.diario = turma.diario.filter(i => i.id !== del.dataset.delDiario);
+      salvarEstado();
+      renderizarDiario();
+      mostrarToast("Registro excluído.");
+    });
+
+    // Cliques na tabela de estudantes
+    document.getElementById("tabelaEstudantes").addEventListener("click", e => {
+      const open = e.target.closest("[data-open-id]");
+      if (open) abrirModalEstudante(open.dataset.openId);
+      const del = e.target.closest("[data-del-id]");
+      if (del) removerEstudante(del.dataset.delId);
+    });
+
+    // Modal
+    document.getElementById("closeModalBtn").addEventListener("click", fecharModal);
+    document.getElementById("modalOkBtn").addEventListener("click", fecharModal);
+    document.getElementById("modalRemoveBtn").addEventListener("click", () => {
+      if (estudanteModalId) removerEstudante(estudanteModalId);
+    });
+    document.getElementById("studentModal").addEventListener("click", e => {
+      if (e.target.id === "studentModal") fecharModal();
+    });
+
+    renderizarTudo();
+  </script>
+</body>
+</html>

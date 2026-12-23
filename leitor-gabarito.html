@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leitor de Gabarito — Portal de Aplicações</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      background-color: var(--accent-bg);
+      color: var(--primary);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      background-color: var(--accent-bg);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-back:hover { background-color: var(--primary); color: #fff; }
+
+    /* Layout Principal */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .alert-info {
+      background-color: var(--warning-bg);
+      color: #92400e;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .alert-info a {
+      color: #92400e;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+      background-color: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background-color: var(--primary-hover); }
+
+    .btn-outline { background-color: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    .btn-danger-outline { background-color: #fff; color: var(--danger); border-color: #fecaca; }
+    .btn-danger-outline:hover { background-color: var(--danger-bg); }
+
+    .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
+
+    /* Abas */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.65rem 1rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Folha de Bolhas */
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.6rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .question-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.65rem;
+      background: #fafbfc;
+    }
+
+    .question-num {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      min-width: 28px;
+    }
+
+    .bubbles {
+      display: flex;
+      gap: 0.3rem;
+    }
+
+    .bubble {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.12s;
+    }
+
+    .bubble:hover { border-color: var(--primary); color: var(--primary); }
+    .bubble.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .bubble.correct { background: var(--success); color: #fff; border-color: var(--success); }
+    .bubble.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    /* Área da Câmera */
+    .camera-box {
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 1rem;
+      background: #f8fafc;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .camera-preview-wrap {
+      position: relative;
+      max-width: 480px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0f172a;
+      display: none;
+    }
+
+    .camera-preview-wrap.active { display: block; }
+
+    .camera-preview-wrap video,
+    .camera-preview-wrap img {
+      width: 100%;
+      display: block;
+    }
+
+    .camera-guide {
+      position: absolute;
+      inset: 10%;
+      border: 2px dashed rgba(255, 255, 255, 0.8);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    /* Resumo ao vivo */
+    .score-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .score-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      background: #fafbfc;
+      text-align: center;
+    }
+
+    .score-card strong { display: block; font-size: 1.35rem; line-height: 1.2; }
+    .score-card span { font-size: 0.76rem; color: var(--text-muted); }
+
+    /* Tabela */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      background-color: #f8fafc;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: var(--accent-bg);
+      color: var(--primary);
+    }
+
+    .badge-good { background: var(--success-bg); color: var(--success); }
+    .badge-warn { background: var(--warning-bg); color: var(--warning); }
+    .badge-low { background: var(--danger-bg); color: var(--danger); }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--text);
+      color: #fff;
+      padding: 0.7rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <span class="brand-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18" height="18">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+            <line x1="12" y1="18" x2="12.01" y2="18" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Leitor de Gabarito</span>
+      </div>
+
+      <a href="../index.html" class="btn-back">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16">
+          <line x1="19" y1="12" x2="5" y2="12"/>
+          <polyline points="12 19 5 12 12 5"/>
+        </svg>
+        Voltar ao Portal
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="alert-info" id="semTurmasAlert" style="display: none;">
+      <span>Nenhuma turma ou estudante foi encontrado no armazenamento local. Cadastre-os primeiro na página de Turmas.</span>
+      <a href="cadastro-turma.html">Ir para Cadastro de Turmas →</a>
+    </div>
+
+    <section class="card">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="gabarito">1. Gabarito Oficial</button>
+        <button type="button" class="tab-btn" data-tab="corrigir">2. Corrigir Prova</button>
+        <button type="button" class="tab-btn" data-tab="resultados">3. Resultados Salvos</button>
+      </div>
+
+      <!-- Aba 1: Gabarito Oficial -->
+      <div class="tab-panel active" id="tab-gabarito">
+        <div class="form-grid">
+          <div class="field">
+            <label for="nomeAvaliacao">Nome da avaliação</label>
+            <input type="text" id="nomeAvaliacao" placeholder="Ex.: Avaliação Mensal 1">
+          </div>
+          <div class="field">
+            <label for="qtdQuestoes">Quantidade de questões</label>
+            <input type="number" id="qtdQuestoes" min="1" max="50" value="10">
+          </div>
+          <div class="field">
+            <label for="numAlternativas">Alternativas por questão</label>
+            <select id="numAlternativas">
+              <option value="4">4 (A, B, C, D)</option>
+              <option value="5" selected>5 (A, B, C, D, E)</option>
+            </select>
+          </div>
+        </div>
+
+        <p style="font-size: 0.85rem; color: var(--text-muted);">
+          Marque abaixo a alternativa correta de cada questão:
+        </p>
+        <div class="sheet-grid" id="gridGabaritoOficial"></div>
+
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" id="salvarGabaritoBtn">Salvar Gabarito Oficial</button>
+          <button type="button" class="btn btn-outline" id="limparGabaritoBtn">Limpar Marcações</button>
+        </div>
+      </div>
+
+      <!-- Aba 2: Corrigir Prova -->
+      <div class="tab-panel" id="tab-corrigir">
+        <div class="form-grid">
+          <div class="field">
+            <label for="turmaSelect">Turma *</label>
+            <select id="turmaSelect"></select>
+          </div>
+          <div class="field">
+            <label for="estudanteSelect">Estudante *</label>
+            <select id="estudanteSelect"></select>
+          </div>
+          <div class="field">
+            <label for="dataCorrecao">Data</label>
+            <input type="date" id="dataCorrecao">
+          </div>
+        </div>
+
+        <!-- Câmera para conferência visual -->
+        <div class="camera-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+            <div>
+              <strong style="font-size: 0.92rem;">Câmera do dispositivo (opcional)</strong>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Use a câmera do celular ou webcam para visualizar a folha de respostas enquanto confere as bolhas.</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn-outline btn-sm" id="abrirCameraBtn">Abrir Câmera</button>
+              <button type="button" class="btn btn-outline btn-sm" id="capturarFotoBtn" style="display: none;">Congelar Foto</button>
+              <button type="button" class="btn btn-danger-outline btn-sm" id="fecharCameraBtn" style="display: none;">Fechar</button>
+            </div>
+          </div>
+
+          <div class="camera-preview-wrap" id="cameraWrap">
+            <video id="cameraVideo" autoplay playsinline></video>
+            <img id="cameraSnapshot" alt="Folha capturada" style="display: none;">
+            <div class="camera-guide" id="cameraGuide"></div>
+          </div>
+          <canvas id="cameraCanvas" style="display: none;"></canvas>
+        </div>
+
+        <!-- Placar em tempo real -->
+        <div class="score-banner" id="scoreBanner"></div>
+
+        <p style="font-size: 0.85rem; color: var(--text-muted);">
+          Clique nas alternativas marcadas pelo estudante (verde = acerto, vermelho = erro):
+        </p>
+        <div class="sheet-grid" id="gridRespostasAluno"></div>
+
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" id="salvarResultadoBtn">Salvar Correção do Estudante</button>
+          <button type="button" class="btn btn-outline" id="limparRespostasBtn">Limpar Folha do Estudante</button>
+        </div>
+      </div>
+
+      <!-- Aba 3: Resultados Salvos -->
+      <div class="tab-panel" id="tab-resultados">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+          <div class="field" style="min-width: 220px;">
+            <label for="filtroTurmaResultados">Filtrar por turma</label>
+            <select id="filtroTurmaResultados"></select>
+          </div>
+          <button type="button" class="btn btn-outline" id="exportarCsvBtn">Exportar CSV</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Avaliação</th>
+                <th>Turma</th>
+                <th>Estudante</th>
+                <th>Data</th>
+                <th>Acertos</th>
+                <th>Nota</th>
+                <th style="width: 90px;">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaResultados"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    &copy; 2026 Portal de Aplicações — Leitor de Gabarito.
+  </footer>
+
+  <script>
+    const TURMAS_STORAGE_KEY = "portal_turmas_dados_v1";
+    const GABARITO_STORAGE_KEY = "portal_gabarito_config_v1";
+    const RESULTADOS_STORAGE_KEY = "portal_gabarito_resultados_v1";
+    const LETRAS = ["A", "B", "C", "D", "E"];
+
+    function hojeISO() {
+      const d = new Date();
+      const offset = d.getTimezoneOffset();
+      return new Date(d.getTime() - offset * 60000).toISOString().split("T")[0];
+    }
+
+    function formatarDataBR(iso) {
+      if (!iso) return "";
+      const [ano, mes, dia] = iso.split("-");
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    function gerarId() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function mostrarToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function carregarTurmas() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(TURMAS_STORAGE_KEY));
+        if (raw && Array.isArray(raw.turmas)) return raw.turmas;
+      } catch {}
+      return [];
+    }
+
+    function carregarConfigGabarito() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(GABARITO_STORAGE_KEY));
+        if (raw && raw.respostas) return raw;
+      } catch {}
+      return {
+        nome: "Avaliação 1",
+        qtd: 10,
+        alternativas: 5,
+        respostas: {}
+      };
+    }
+
+    function carregarResultados() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(RESULTADOS_STORAGE_KEY));
+        if (Array.isArray(raw)) return raw;
+      } catch {}
+      return [];
+    }
+
+    let turmas = carregarTurmas();
+    let config = carregarConfigGabarito();
+    let resultados = carregarResultados();
+    let respostasAluno = {};
+    let cameraStream = null;
+
+    function salvarConfig() {
+      localStorage.setItem(GABARITO_STORAGE_KEY, JSON.stringify(config));
+    }
+
+    function salvarResultados() {
+      localStorage.setItem(RESULTADOS_STORAGE_KEY, JSON.stringify(resultados));
+    }
+
+    function preencherTurmas() {
+      const turmaSelect = document.getElementById("turmaSelect");
+      const filtro = document.getElementById("filtroTurmaResultados");
+      const alertBox = document.getElementById("semTurmasAlert");
+
+      turmaSelect.innerHTML = "";
+      filtro.innerHTML = `<option value="">Todas as turmas</option>`;
+
+      const temEstudantes = turmas.some(t => t.estudantes && t.estudantes.length > 0);
+      alertBox.style.display = temEstudantes ? "none" : "flex";
+
+      if (turmas.length === 0) {
+        turmaSelect.innerHTML = `<option value="">Nenhuma turma cadastrada</option>`;
+        return;
+      }
+
+      turmas.forEach(t => {
+        const opt = document.createElement("option");
+        opt.value = t.id;
+        opt.textContent = `${t.nome} (${(t.estudantes || []).length})`;
+        turmaSelect.appendChild(opt);
+
+        const optFiltro = document.createElement("option");
+        optFiltro.value = t.id;
+        optFiltro.textContent = t.nome;
+        filtro.appendChild(optFiltro);
+      });
+
+      preencherEstudantes();
+    }
+
+    function preencherEstudantes() {
+      const turmaId = document.getElementById("turmaSelect").value;
+      const estSelect = document.getElementById("estudanteSelect");
+      estSelect.innerHTML = "";
+
+      const turma = turmas.find(t => t.id === turmaId);
+      if (!turma || !turma.estudantes || turma.estudantes.length === 0) {
+        estSelect.innerHTML = `<option value="">Nenhum estudante nesta turma</option>`;
+        return;
+      }
+
+      turma.estudantes.forEach(e => {
+        const opt = document.createElement("option");
+        opt.value = e.id;
+        opt.textContent = e.identificacao ? `${e.nome} (${e.identificacao})` : e.nome;
+        estSelect.appendChild(opt);
+      });
+    }
+
+    function renderizarGabaritoOficial() {
+      const grid = document.getElementById("gridGabaritoOficial");
+      const letras = LETRAS.slice(0, config.alternativas);
+      let html = "";
+
+      for (let q = 1; q <= config.qtd; q++) {
+        const marcada = config.respostas[q] || "";
+        html += `
+          <div class="question-row">
+            <span class="question-num">${String(q).padStart(2, "0")}</span>
+            <div class="bubbles">
+              ${letras.map(l => `
+                <button type="button" class="bubble ${marcada === l ? "selected" : ""}" data-q="${q}" data-l="${l}">${l}</button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function calcularNota() {
+      let acertos = 0, erros = 0, brancos = 0, validas = 0;
+      for (let q = 1; q <= config.qtd; q++) {
+        const oficial = config.respostas[q];
+        const aluno = respostasAluno[q];
+        if (!oficial) continue;
+        validas++;
+        if (!aluno) brancos++;
+        else if (aluno === oficial) acertos++;
+        else erros++;
+      }
+      const nota = validas > 0 ? ((acertos / validas) * 10).toFixed(1) : "—";
+      return { acertos, erros, brancos, validas, nota };
+    }
+
+    function renderizarScoreBanner() {
+      const s = calcularNota();
+      document.getElementById("scoreBanner").innerHTML = `
+        <div class="score-card"><strong style="color: var(--success);">${s.acertos}</strong><span>Acertos</span></div>
+        <div class="score-card"><strong style="color: var(--danger);">${s.erros}</strong><span>Erros</span></div>
+        <div class="score-card"><strong style="color: var(--warning);">${s.brancos}</strong><span>Em branco</span></div>
+        <div class="score-card"><strong style="color: var(--primary);">${s.nota}</strong><span>Nota (0–10)</span></div>
+      `;
+    }
+
+    function renderizarRespostasAluno() {
+      const grid = document.getElementById("gridRespostasAluno");
+      const letras = LETRAS.slice(0, config.alternativas);
+      let html = "";
+
+      for (let q = 1; q <= config.qtd; q++) {
+        const marcada = respostasAluno[q] || "";
+        const oficial = config.respostas[q] || "";
+        html += `
+          <div class="question-row">
+            <span class="question-num">${String(q).padStart(2, "0")}</span>
+            <div class="bubbles">
+              ${letras.map(l => {
+                let cls = "bubble";
+                if (marcada === l) {
+                  if (oficial) cls += (l === oficial ? " correct" : " wrong");
+                  else cls += " selected";
+                }
+                return `<button type="button" class="${cls}" data-aq="${q}" data-al="${l}">${l}</button>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+      renderizarScoreBanner();
+    }
+
+    function renderizarResultados() {
+      const filtro = document.getElementById("filtroTurmaResultados").value;
+      const tbody = document.getElementById("tabelaResultados");
+
+      const filtrados = resultados
+        .filter(r => !filtro || r.turmaId === filtro)
+        .sort((a, b) => (b.criadoEm || 0) - (a.criadoEm || 0));
+
+      if (filtrados.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-state">Nenhuma correção salva ainda.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtrados.map(r => {
+        const n = parseFloat(r.nota);
+        let badgeCls = "badge";
+        if (!isNaN(n)) badgeCls += n >= 7 ? " badge-good" : (n >= 5 ? " badge-warn" : " badge-low");
+        return `
+          <tr>
+            <td>${escapeHtml(r.avaliacao)}</td>
+            <td>${escapeHtml(r.turmaNome)}</td>
+            <td><strong>${escapeHtml(r.estudanteNome)}</strong></td>
+            <td>${formatarDataBR(r.data)}</td>
+            <td>${r.acertos}/${r.total}</td>
+            <td><span class="${badgeCls}">${r.nota}</span></td>
+            <td><button type="button" class="btn btn-danger-outline btn-sm" data-del-res="${r.id}">Excluir</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Câmera
+    function pararCamera() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(t => t.stop());
+        cameraStream = null;
+      }
+      document.getElementById("cameraWrap").classList.remove("active");
+      document.getElementById("cameraVideo").style.display = "block";
+      document.getElementById("cameraSnapshot").style.display = "none";
+      document.getElementById("cameraGuide").style.display = "block";
+      document.getElementById("capturarFotoBtn").style.display = "none";
+      document.getElementById("fecharCameraBtn").style.display = "none";
+      document.getElementById("abrirCameraBtn").style.display = "inline-flex";
+    }
+
+    document.getElementById("abrirCameraBtn").addEventListener("click", async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return mostrarToast("Seu navegador não permite acesso à câmera.");
+      }
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment" },
+          audio: false
+        });
+        const video = document.getElementById("cameraVideo");
+        video.srcObject = cameraStream;
+        document.getElementById("cameraWrap").classList.add("active");
+        document.getElementById("abrirCameraBtn").style.display = "none";
+        document.getElementById("capturarFotoBtn").style.display = "inline-flex";
+        document.getElementById("fecharCameraBtn").style.display = "inline-flex";
+      } catch {
+        mostrarToast("Não foi possível acessar a câmera.");
+      }
+    });
+
+    document.getElementById("capturarFotoBtn").addEventListener("click", () => {
+      const video = document.getElementById("cameraVideo");
+      const canvas = document.getElementById("cameraCanvas");
+      const img = document.getElementById("cameraSnapshot");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext("2d").drawImage(video, 0, 0);
+      img.src = canvas.toDataURL("image/jpeg", 0.85);
+      video.style.display = "none";
+      document.getElementById("cameraGuide").style.display = "none";
+      img.style.display = "block";
+      document.getElementById("capturarFotoBtn").style.display = "none";
+    });
+
+    document.getElementById("fecharCameraBtn").addEventListener("click", pararCamera);
+
+    // Eventos iniciais
+    document.getElementById("nomeAvaliacao").value = config.nome;
+    document.getElementById("qtdQuestoes").value = config.qtd;
+    document.getElementById("numAlternativas").value = config.alternativas;
+    document.getElementById("dataCorrecao").value = hojeISO();
+
+    // Abas
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab !== "corrigir") pararCamera();
+        if (btn.dataset.tab === "corrigir") renderizarRespostasAluno();
+      });
+    });
+
+    // Configuração do gabarito
+    document.getElementById("qtdQuestoes").addEventListener("change", e => {
+      const v = Math.max(1, Math.min(50, parseInt(e.target.value, 10) || 10));
+      config.qtd = v;
+      e.target.value = v;
+      renderizarGabaritoOficial();
+      renderizarRespostasAluno();
+    });
+
+    document.getElementById("numAlternativas").addEventListener("change", e => {
+      config.alternativas = parseInt(e.target.value, 10) || 5;
+      renderizarGabaritoOficial();
+      renderizarRespostasAluno();
+    });
+
+    document.getElementById("gridGabaritoOficial").addEventListener("click", e => {
+      const btn = e.target.closest(".bubble");
+      if (!btn) return;
+      const q = btn.dataset.q;
+      const l = btn.dataset.l;
+      config.respostas[q] = config.respostas[q] === l ? "" : l;
+      renderizarGabaritoOficial();
+    });
+
+    document.getElementById("salvarGabaritoBtn").addEventListener("click", () => {
+      config.nome = document.getElementById("nomeAvaliacao").value.trim() || "Avaliação";
+      salvarConfig();
+      mostrarToast("Gabarito oficial salvo!");
+    });
+
+    document.getElementById("limparGabaritoBtn").addEventListener("click", () => {
+      config.respostas = {};
+      salvarConfig();
+      renderizarGabaritoOficial();
+      mostrarToast("Gabarito limpo.");
+    });
+
+    // Correção
+    document.getElementById("turmaSelect").addEventListener("change", preencherEstudantes);
+
+    document.getElementById("gridRespostasAluno").addEventListener("click", e => {
+      const btn = e.target.closest(".bubble");
+      if (!btn) return;
+      const q = btn.dataset.aq;
+      const l = btn.dataset.al;
+      respostasAluno[q] = respostasAluno[q] === l ? "" : l;
+      renderizarRespostasAluno();
+    });
+
+    document.getElementById("limparRespostasBtn").addEventListener("click", () => {
+      respostasAluno = {};
+      renderizarRespostasAluno();
+    });
+
+    document.getElementById("salvarResultadoBtn").addEventListener("click", () => {
+      const turmaId = document.getElementById("turmaSelect").value;
+      const estudanteId = document.getElementById("estudanteSelect").value;
+      const turma = turmas.find(t => t.id === turmaId);
+      const estudante = turma?.estudantes?.find(e => e.id === estudanteId);
+
+      if (!turma || !estudante) {
+        return mostrarToast("Selecione uma turma e um estudante válidos.");
+      }
+
+      const s = calcularNota();
+      if (s.validas === 0) {
+        return mostrarToast("Preencha ao menos uma questão no Gabarito Oficial.");
+      }
+
+      config.nome = document.getElementById("nomeAvaliacao").value.trim() || "Avaliação";
+      salvarConfig();
+
+      resultados.push({
+        id: gerarId(),
+        avaliacao: config.nome,
+        turmaId: turma.id,
+        turmaNome: turma.nome,
+        estudanteId: estudante.id,
+        estudanteNome: estudante.nome,
+        data: document.getElementById("dataCorrecao").value || hojeISO(),
+        acertos: s.acertos,
+        erros: s.erros,
+        brancos: s.brancos,
+        total: s.validas,
+        nota: s.nota,
+        criadoEm: Date.now()
+      });
+
+      salvarResultados();
+      respostasAluno = {};
+      renderizarRespostasAluno();
+      renderizarResultados();
+      mostrarToast(`Correção salva para ${estudante.nome}!`);
+    });
+
+    // Resultados
+    document.getElementById("filtroTurmaResultados").addEventListener("change", renderizarResultados);
+
+    document.getElementById("tabelaResultados").addEventListener("click", e => {
+      const del = e.target.closest("[data-del-res]");
+      if (!del) return;
+      if (!confirm("Excluir este resultado?")) return;
+      resultados = resultados.filter(r => r.id !== del.dataset.delRes);
+      salvarResultados();
+      renderizarResultados();
+      mostrarToast("Resultado excluído.");
+    });
+
+    document.getElementById("exportarCsvBtn").addEventListener("click", () => {
+      const filtro = document.getElementById("filtroTurmaResultados").value;
+      const lista = resultados.filter(r => !filtro || r.turmaId === filtro);
+      if (lista.length === 0) return mostrarToast("Nenhum resultado para exportar.");
+
+      const cabecalho = "Avaliação;Turma;Estudante;Data;Acertos;Total;Nota";
+      const linhas = lista.map(r =>
+        `${r.avaliacao};${r.turmaNome};${r.estudanteNome};${formatarDataBR(r.data)};${r.acertos};${r.total};${r.nota.replace(".", ",")}`
+      );
+      const blob = new Blob(["\uFEFF" + [cabecalho, ...linhas].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "resultados-gabarito.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    preencherTurmas();
+    renderizarGabaritoOficial();
+    renderizarRespostasAluno();
+    renderizarResultados();
+  </script>
+</body>
+</html>

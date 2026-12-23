@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Ocorrências — Portal de Aplicações</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      background-color: var(--accent-bg);
+      color: var(--primary);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      background-color: var(--accent-bg);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-back:hover { background-color: var(--primary); color: #fff; }
+
+    /* Layout Principal */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .alert-info {
+      background-color: var(--warning-bg);
+      color: #92400e;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .alert-info a {
+      color: #92400e;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+      background-color: #fff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background-color: var(--primary-hover); }
+
+    .btn-outline { background-color: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    .btn-danger-outline { background-color: #fff; color: var(--danger); border-color: #fecaca; }
+    .btn-danger-outline:hover { background-color: var(--danger-bg); }
+
+    .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
+
+    /* Lista de Ocorrências */
+    .occurrence-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .occurrence-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      background-color: #fafbfc;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: border-color 0.15s;
+    }
+
+    .occurrence-item:hover {
+      border-color: #bfdbfe;
+    }
+
+    .occurrence-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .occurrence-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .occurrence-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .badges {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background-color: var(--accent-bg);
+      color: var(--primary);
+    }
+
+    .badge-baixa { background: #e2e8f0; color: #334155; }
+    .badge-media { background: var(--warning-bg); color: var(--warning); }
+    .badge-alta { background: var(--danger-bg); color: var(--danger); }
+    .badge-positiva { background: var(--success-bg); color: var(--success); }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      background: #fafbfc;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.4rem;
+      line-height: 1.2;
+    }
+
+    .stat-card span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--text);
+      color: #fff;
+      padding: 0.7rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <span class="brand-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18" height="18">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </span>
+        <span>Registro de Ocorrências</span>
+      </div>
+
+      <a href="../index.html" class="btn-back">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16">
+          <line x1="19" y1="12" x2="5" y2="12"/>
+          <polyline points="12 19 5 12 12 5"/>
+        </svg>
+        Voltar ao Portal
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="alert-info" id="semTurmasAlert" style="display: none;">
+      <span>Nenhuma turma ou estudante foi encontrado no armazenamento local. Cadastre-os primeiro na página de Turmas.</span>
+      <a href="cadastro-turma.html">Ir para Cadastro de Turmas →</a>
+    </div>
+
+    <!-- Formulário de Nova Ocorrência -->
+    <section class="card">
+      <h2>Nova Ocorrência</h2>
+      <form id="formOcorrencia">
+        <div class="form-grid">
+          <div class="field">
+            <label for="turmaSelect">Turma *</label>
+            <select id="turmaSelect" required></select>
+          </div>
+          <div class="field">
+            <label for="estudanteSelect">Estudante *</label>
+            <select id="estudanteSelect" required></select>
+          </div>
+          <div class="field">
+            <label for="dataInput">Data *</label>
+            <input type="date" id="dataInput" required>
+          </div>
+          <div class="field">
+            <label for="categoriaSelect">Categoria *</label>
+            <select id="categoriaSelect" required>
+              <option value="Comportamento">Comportamento</option>
+              <option value="Pedagógica">Pedagógica</option>
+              <option value="Atraso / Falta">Atraso / Falta</option>
+              <option value="Material / Tarefa">Material / Tarefa</option>
+              <option value="Elogio / Destaque">Elogio / Destaque</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="gravidadeSelect">Classificação / Gravidade *</label>
+            <select id="gravidadeSelect" required>
+              <option value="Baixa">Baixa</option>
+              <option value="Média">Média</option>
+              <option value="Alta">Alta</option>
+              <option value="Positiva">Positiva (Elogio)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom: 0.9rem;">
+          <label for="descricaoInput">Descrição da ocorrência *</label>
+          <textarea id="descricaoInput" rows="3" required placeholder="Descreva objetivamente o ocorrido..."></textarea>
+        </div>
+
+        <div class="field" style="margin-bottom: 1rem;">
+          <label for="providenciaInput">Encaminhamento / Providência (opcional)</label>
+          <input type="text" id="providenciaInput" placeholder="Ex.: Conversa com o estudante, contato com responsáveis, encaminhado à coordenação">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Registrar Ocorrência</button>
+      </form>
+    </section>
+
+    <!-- Resumo e Histórico -->
+    <section class="card">
+      <h2>Histórico de Ocorrências</h2>
+
+      <div class="stats-bar" id="statsBar"></div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="filtroTurma">Filtrar por turma</label>
+          <select id="filtroTurma"></select>
+        </div>
+        <div class="field">
+          <label for="filtroGravidade">Classificação</label>
+          <select id="filtroGravidade">
+            <option value="">Todas</option>
+            <option value="Baixa">Baixa</option>
+            <option value="Média">Média</option>
+            <option value="Alta">Alta</option>
+            <option value="Positiva">Positiva (Elogio)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filtroCategoria">Categoria</label>
+          <select id="filtroCategoria">
+            <option value="">Todas</option>
+            <option value="Comportamento">Comportamento</option>
+            <option value="Pedagógica">Pedagógica</option>
+            <option value="Atraso / Falta">Atraso / Falta</option>
+            <option value="Material / Tarefa">Material / Tarefa</option>
+            <option value="Elogio / Destaque">Elogio / Destaque</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="buscaInput">Buscar (nome ou texto)</label>
+          <input type="text" id="buscaInput" placeholder="Digite para filtrar...">
+        </div>
+      </div>
+
+      <div class="occurrence-list" id="listaOcorrencias"></div>
+    </section>
+  </main>
+
+  <!-- Modal de Detalhes -->
+  <div class="modal-backdrop" id="detalheModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalEstudante" style="margin-bottom: 0.2rem;"></h2>
+          <p class="occurrence-meta" id="modalSubtitulo"></p>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Fechar">&times;</button>
+      </div>
+      <div id="modalCorpo" style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.94rem;"></div>
+      <div style="display: flex; justify-content: space-between; gap: 0.75rem; padding-top: 0.5rem; border-top: 1px solid var(--border);">
+        <button type="button" class="btn btn-danger-outline" id="modalExcluirBtn">Excluir Registro</button>
+        <button type="button" class="btn btn-primary" id="modalFecharBtn">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    &copy; 2026 Portal de Aplicações — Registro de Ocorrências.
+  </footer>
+
+  <script>
+    // Mesma chave usada em apps/cadastro-turma.html
+    const TURMAS_STORAGE_KEY = "portal_turmas_dados_v1";
+    const OCORRENCIAS_STORAGE_KEY = "portal_ocorrencias_dados_v1";
+
+    function hojeISO() {
+      const d = new Date();
+      const offset = d.getTimezoneOffset();
+      return new Date(d.getTime() - offset * 60000).toISOString().split("T")[0];
+    }
+
+    function formatarDataBR(iso) {
+      if (!iso) return "";
+      const [ano, mes, dia] = iso.split("-");
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    function gerarId() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function carregarTurmas() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(TURMAS_STORAGE_KEY));
+        if (raw && Array.isArray(raw.turmas)) return raw.turmas;
+      } catch {}
+      return [];
+    }
+
+    function carregarOcorrencias() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(OCORRENCIAS_STORAGE_KEY));
+        if (Array.isArray(raw)) return raw;
+      } catch {}
+      return [];
+    }
+
+    let turmas = carregarTurmas();
+    let ocorrencias = carregarOcorrencias();
+    let ocorrenciaModalId = null;
+
+    function salvarOcorrencias() {
+      localStorage.setItem(OCORRENCIAS_STORAGE_KEY, JSON.stringify(ocorrencias));
+    }
+
+    function mostrarToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function classeBadgeGravidade(gravidade) {
+      if (gravidade === "Baixa") return "badge-baixa";
+      if (gravidade === "Média") return "badge-media";
+      if (gravidade === "Alta") return "badge-alta";
+      if (gravidade === "Positiva") return "badge-positiva";
+      return "";
+    }
+
+    function preencherSelectTurmas() {
+      const turmaSelect = document.getElementById("turmaSelect");
+      const filtroTurma = document.getElementById("filtroTurma");
+      const alertBox = document.getElementById("semTurmasAlert");
+
+      turmaSelect.innerHTML = "";
+      filtroTurma.innerHTML = `<option value="">Todas as turmas</option>`;
+
+      const temEstudantes = turmas.some(t => t.estudantes && t.estudantes.length > 0);
+      alertBox.style.display = temEstudantes ? "none" : "flex";
+
+      if (turmas.length === 0) {
+        turmaSelect.innerHTML = `<option value="">Nenhuma turma cadastrada</option>`;
+        return;
+      }
+
+      turmas.forEach(t => {
+        const opt = document.createElement("option");
+        opt.value = t.id;
+        opt.textContent = `${t.nome} (${(t.estudantes || []).length})`;
+        turmaSelect.appendChild(opt);
+
+        const optFiltro = document.createElement("option");
+        optFiltro.value = t.id;
+        optFiltro.textContent = t.nome;
+        filtroTurma.appendChild(optFiltro);
+      });
+
+      preencherSelectEstudantes();
+    }
+
+    function preencherSelectEstudantes() {
+      const turmaId = document.getElementById("turmaSelect").value;
+      const estSelect = document.getElementById("estudanteSelect");
+      estSelect.innerHTML = "";
+
+      const turma = turmas.find(t => t.id === turmaId);
+      if (!turma || !turma.estudantes || turma.estudantes.length === 0) {
+        estSelect.innerHTML = `<option value="">Nenhum estudante nesta turma</option>`;
+        return;
+      }
+
+      turma.estudantes.forEach(e => {
+        const opt = document.createElement("option");
+        opt.value = e.id;
+        opt.textContent = e.identificacao ? `${e.nome} (${e.identificacao})` : e.nome;
+        estSelect.appendChild(opt);
+      });
+    }
+
+    function renderizarStats(lista) {
+      const total = lista.length;
+      const altas = lista.filter(o => o.gravidade === "Alta").length;
+      const medias = lista.filter(o => o.gravidade === "Média").length;
+      const positivas = lista.filter(o => o.gravidade === "Positiva").length;
+
+      document.getElementById("statsBar").innerHTML = `
+        <div class="stat-card"><strong>${total}</strong><span>Total exibido</span></div>
+        <div class="stat-card"><strong style="color: var(--danger);">${altas}</strong><span>Gravidade alta</span></div>
+        <div class="stat-card"><strong style="color: var(--warning);">${medias}</strong><span>Gravidade média</span></div>
+        <div class="stat-card"><strong style="color: var(--success);">${positivas}</strong><span>Elogios / Positivas</span></div>
+      `;
+    }
+
+    function renderizarOcorrencias() {
+      const fTurma = document.getElementById("filtroTurma").value;
+      const fGrav = document.getElementById("filtroGravidade").value;
+      const fCat = document.getElementById("filtroCategoria").value;
+      const busca = document.getElementById("buscaInput").value.trim().toLowerCase();
+
+      const filtradas = ocorrencias
+        .filter(o => (!fTurma || o.turmaId === fTurma))
+        .filter(o => (!fGrav || o.gravidade === fGrav))
+        .filter(o => (!fCat || o.categoria === fCat))
+        .filter(o => {
+          if (!busca) return true;
+          const texto = `${o.estudanteNome} ${o.turmaNome} ${o.descricao} ${o.providencia || ""}`.toLowerCase();
+          return texto.includes(busca);
+        })
+        .sort((a, b) => b.data.localeCompare(a.data) || (b.criadoEm || 0) - (a.criadoEm || 0));
+
+      renderizarStats(filtradas);
+
+      const container = document.getElementById("listaOcorrencias");
+      if (filtradas.length === 0) {
+        container.innerHTML = `<div class="empty-state">Nenhuma ocorrência encontrada para os filtros selecionados.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtradas.map(o => `
+        <div class="occurrence-item">
+          <div class="occurrence-top">
+            <div>
+              <div class="occurrence-title">${escapeHtml(o.estudanteNome)}</div>
+              <div class="occurrence-meta">${escapeHtml(o.turmaNome)} • ${formatarDataBR(o.data)}</div>
+            </div>
+            <div class="badges">
+              <span class="badge">${escapeHtml(o.categoria)}</span>
+              <span class="badge ${classeBadgeGravidade(o.gravidade)}">${escapeHtml(o.gravidade)}</span>
+              <button type="button" class="btn btn-outline btn-sm" data-open-oc="${o.id}">Detalhes</button>
+            </div>
+          </div>
+          <p style="font-size: 0.9rem;">${escapeHtml(o.descricao)}</p>
+          ${o.providencia ? `<p class="occurrence-meta"><strong>Providência:</strong> ${escapeHtml(o.providencia)}</p>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function abrirModal(id) {
+      const o = ocorrencias.find(item => item.id === id);
+      if (!o) return;
+      ocorrenciaModalId = id;
+
+      document.getElementById("modalEstudante").textContent = o.estudanteNome;
+      document.getElementById("modalSubtitulo").textContent =
+        `${o.turmaNome} • ${formatarDataBR(o.data)}`;
+
+      document.getElementById("modalCorpo").innerHTML = `
+        <div class="badges">
+          <span class="badge">${escapeHtml(o.categoria)}</span>
+          <span class="badge ${classeBadgeGravidade(o.gravidade)}">${escapeHtml(o.gravidade)}</span>
+        </div>
+        <div>
+          <strong>Descrição</strong>
+          <p style="margin-top: 0.25rem; white-space: pre-wrap;">${escapeHtml(o.descricao)}</p>
+        </div>
+        <div>
+          <strong>Encaminhamento / Providência</strong>
+          <p style="margin-top: 0.25rem; color: var(--text-muted);">${o.providencia ? escapeHtml(o.providencia) : "Não informado"}</p>
+        </div>
+      `;
+
+      document.getElementById("detalheModal").classList.add("open");
+    }
+
+    function fecharModal() {
+      document.getElementById("detalheModal").classList.remove("open");
+      ocorrenciaModalId = null;
+    }
+
+    // Eventos
+    document.getElementById("dataInput").value = hojeISO();
+    document.getElementById("turmaSelect").addEventListener("change", preencherSelectEstudantes);
+
+    ["filtroTurma", "filtroGravidade", "filtroCategoria"].forEach(id => {
+      document.getElementById(id).addEventListener("change", renderizarOcorrencias);
+    });
+    document.getElementById("buscaInput").addEventListener("input", renderizarOcorrencias);
+
+    document.getElementById("formOcorrencia").addEventListener("submit", e => {
+      e.preventDefault();
+      const turmaId = document.getElementById("turmaSelect").value;
+      const estudanteId = document.getElementById("estudanteSelect").value;
+      const turma = turmas.find(t => t.id === turmaId);
+      const estudante = turma?.estudantes?.find(est => est.id === estudanteId);
+
+      if (!turma || !estudante) {
+        return mostrarToast("Selecione uma turma e um estudante válidos.");
+      }
+
+      const nova = {
+        id: gerarId(),
+        turmaId: turma.id,
+        turmaNome: turma.nome,
+        estudanteId: estudante.id,
+        estudanteNome: estudante.nome,
+        data: document.getElementById("dataInput").value,
+        categoria: document.getElementById("categoriaSelect").value,
+        gravidade: document.getElementById("gravidadeSelect").value,
+        descricao: document.getElementById("descricaoInput").value.trim(),
+        providencia: document.getElementById("providenciaInput").value.trim(),
+        criadoEm: Date.now()
+      };
+
+      ocorrencias.push(nova);
+      salvarOcorrencias();
+      document.getElementById("descricaoInput").value = "";
+      document.getElementById("providenciaInput").value = "";
+      renderizarOcorrencias();
+      mostrarToast("Ocorrência registrada!");
+    });
+
+    document.getElementById("listaOcorrencias").addEventListener("click", e => {
+      const btn = e.target.closest("[data-open-oc]");
+      if (btn) abrirModal(btn.dataset.openOc);
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", fecharModal);
+    document.getElementById("modalFecharBtn").addEventListener("click", fecharModal);
+    document.getElementById("detalheModal").addEventListener("click", e => {
+      if (e.target.id === "detalheModal") fecharModal();
+    });
+
+    document.getElementById("modalExcluirBtn").addEventListener("click", () => {
+      if (!ocorrenciaModalId) return;
+      if (!confirm("Deseja excluir esta ocorrência?")) return;
+      ocorrencias = ocorrencias.filter(o => o.id !== ocorrenciaModalId);
+      salvarOcorrencias();
+      fecharModal();
+      renderizarOcorrencias();
+      mostrarToast("Ocorrência excluída.");
+    });
+
+    preencherSelectTurmas();
+    renderizarOcorrencias();
+  </script>
+</body>
+</html>

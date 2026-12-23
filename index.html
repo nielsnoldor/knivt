@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal de Aplicações</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #eff6ff;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Cabeçalho e Menu */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      background-color: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--primary);
+    }
+
+    /* Conteúdo Principal */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .page-title h1 {
+      font-size: 1.875rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .page-title p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Grade de Aplicações */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .app-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .app-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.1);
+    }
+
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background-color: var(--accent-bg);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+    }
+
+    .app-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .app-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .app-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Seção de Backup */
+    .backup-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .backup-info h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .backup-info p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .backup-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background-color: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--text);
+      color: #fff;
+      padding: 0.7rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho com Menu -->
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20" height="20">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </span>
+        <span>Portal de Aplicações</span>
+      </a>
+
+      <nav>
+        <a href="index.html" class="active">Início</a>
+        <a href="#aplicacoes">Aplicações</a>
+        <a href="#backup">Backup</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Corpo da Página -->
+  <main id="aplicacoes">
+    <div class="page-title">
+      <h1>Central de Aplicações</h1>
+      <p>Selecione uma das aplicações abaixo para acessar.</p>
+    </div>
+
+    <div class="apps-grid">
+
+      <!-- Aplicação 1: Edite o caminho em href="..." -->
+      <a href="apps/cadastro-turma.html" class="app-card">
+        <div class="app-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div>
+          <div class="app-title">Cadastro de turma</div>
+          <p class="app-desc">Cadastre e gerencie turmas, listas de alunos e informações da classe.</p>
+        </div>
+      </a>
+
+      <!-- Aplicação 2: Edite o caminho em href="..." -->
+      <a href="apps/registro-ocorrencias.html" class="app-card">
+        <div class="app-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <div>
+          <div class="app-title">Registro de Ocorrências</div>
+          <p class="app-desc">Registre e acompanhe ocorrências pedagógicas e disciplinares dos alunos.</p>
+        </div>
+      </a>
+
+      <!-- Aplicação 3: Edite o caminho em href="..." -->
+      <a href="apps/leitor-gabarito.html" class="app-card">
+        <div class="app-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+            <line x1="12" y1="18" x2="12.01" y2="18" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="app-title">Leitor de Gabarito</div>
+          <p class="app-desc">Corrija avaliações e faça a leitura rápida de folhas de respostas.</p>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Backup e Restauração -->
+    <section class="backup-card" id="backup">
+      <div class="backup-info">
+        <h2>Backup dos Dados (.json)</h2>
+        <p>Exporte todos os dados de Turmas, Ocorrências e Gabaritos em um arquivo único ou restaure um backup anterior.</p>
+      </div>
+      <div class="backup-actions">
+        <button type="button" class="btn btn-primary" id="exportarBackupBtn">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Exportar Backup
+        </button>
+
+        <button type="button" class="btn btn-outline" id="importarBackupBtn">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          Importar Backup
+        </button>
+        <input type="file" id="importarBackupInput" accept=".json,application/json" style="display: none;">
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    &copy; 2026 Portal de Aplicações.
+  </footer>
+
+  <script>
+    const CHAVES_BACKUP = [
+      "portal_turmas_dados_v1",
+      "portal_ocorrencias_dados_v1",
+      "portal_gabarito_config_v1",
+      "portal_gabarito_resultados_v1"
+    ];
+
+    function mostrarToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3000);
+    }
+
+    // Exportar Backup (.json)
+    document.getElementById("exportarBackupBtn").addEventListener("click", () => {
+      const backup = {
+        versao: 1,
+        exportadoEm: new Date().toISOString(),
+        dados: {}
+      };
+
+      CHAVES_BACKUP.forEach(chave => {
+        const valor = localStorage.getItem(chave);
+        if (valor !== null) {
+          try {
+            backup.dados[chave] = JSON.parse(valor);
+          } catch {
+            backup.dados[chave] = valor;
+          }
+        }
+      });
+
+      const hoje = new Date().toISOString().split("T")[0];
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `backup-portal-${hoje}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      mostrarToast("Backup exportado com sucesso!");
+    });
+
+    // Importar Backup (.json)
+    const fileInput = document.getElementById("importarBackupInput");
+
+    document.getElementById("importarBackupBtn").addEventListener("click", () => {
+      fileInput.click();
+    });
+
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const json = JSON.parse(reader.result);
+          const dados = json && json.dados && typeof json.dados === "object" ? json.dados : null;
+
+          if (!dados) {
+            return mostrarToast("Arquivo de backup inválido.");
+          }
+
+          if (!confirm("Importar este backup irá substituir os dados atuais salvos neste navegador. Deseja continuar?")) {
+            fileInput.value = "";
+            return;
+          }
+
+          let restaurados = 0;
+          CHAVES_BACKUP.forEach(chave => {
+            if (Object.prototype.hasOwnProperty.call(dados, chave)) {
+              localStorage.setItem(chave, JSON.stringify(dados[chave]));
+              restaurados++;
+            }
+          });
+
+          mostrarToast(`Backup restaurado! (${restaurados} módulo(s) atualizado(s))`);
+        } catch {
+          mostrarToast("Erro ao ler o arquivo JSON.");
+        } finally {
+          fileInput.value = "";
+        }
+      };
+
+      reader.readAsText(file, "UTF-8");
+    });
+  </script>
+</body>
+</html>
